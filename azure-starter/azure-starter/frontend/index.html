@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azure Starter — Todos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Azure Starter</h1>
+      <p class="subtitle">A minimal full-stack app for learning Azure deployment</p>
+    </header>
+
+    <form id="todo-form">
+      <input id="todo-input" type="text" placeholder="Add a task…" autocomplete="off" required />
+      <button type="submit">Add</button>
+    </form>
+
+    <ul id="todo-list"></ul>
+
+    <footer>
+      <span id="api-status">Checking API connection…</span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

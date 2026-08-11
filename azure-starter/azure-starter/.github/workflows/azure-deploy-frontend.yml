@@ -1,0 +1,34 @@
+name: Deploy frontend to Azure Static Web Apps
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'frontend/**'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'frontend/**'
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Azure Static Web Apps has a free tier and its own GitHub Action.
+      # When you create the Static Web App resource in the Azure Portal and
+      # connect it to this repo, Azure auto-generates a secret named
+      # AZURE_STATIC_WEB_APPS_API_TOKEN_<random> for you — update the name below
+      # to match, or just let Azure create this whole workflow file for you
+      # during setup (recommended for your first try).
+      - name: Deploy to Azure Static Web Apps
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          action: 'upload'
+          app_location: 'frontend'
+          output_location: ''
